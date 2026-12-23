@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+    video { width: 100%; height: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <video id="video" src="intro.mp4" autoplay muted playsinline></video>
+
+  <script>
+    // CHANGE THIS to the page you want to open after the video
+    const NEXT_PAGE = "https://www.zeffy.com/en-US/peer-to-peer/premier-enterprise-solutions-x-extra-ordinary-birthdays";
+
+    const video = document.getElementById("video");
+    video.addEventListener("ended", () => location.replace(NEXT_PAGE));
+
+    // If a device blocks autoplay, a tap anywhere starts the video
+    document.addEventListener("click", () => video.play());
+  </script>
+</body>
+</html>
